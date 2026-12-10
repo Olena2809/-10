@@ -1,0 +1,2864 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Україна у роки Другої світової війни і післявоєнного десятиліття — Тест</title>
+  <style>
+    /* =========================================================================
+       БАЗОВІ ЗМІННІ ТА СВІТЛА КОНТРАСТНА ТЕМА (ШРИФТИ >= 17-19PX)
+       ========================================================================= */
+    :root {
+      --bg-page: #f3f5f9;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f7;
+      --bg-accent-soft: #e8eefc;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #526075;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-text: #ffffff;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --danger-bg: #fee2e2;
+      --danger-border: #dc2626;
+      --danger-text: #7f1d1d;
+      --warn-bg: #fef3c7;
+      --warn-border: #d97706;
+      --warn-text: #78350f;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 18px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      min-height: 100vh;
+    }
+
+    /* Контейнер сторінки */
+    .app-shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Захист тексту запитань від виділення та копіювання */
+    .protected-zone {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* Поля вводу дозволяють виділення та редагування */
+    input,
+    textarea,
+    select,
+    .allow-select {
+      -webkit-user-select: text !important;
+      -moz-user-select: text !important;
+      -ms-user-select: text !important;
+      user-select: text !important;
+    }
+
+    /* =========================================================================
+       ШАПКА ТА ПАНЕЛЬ ПРОГРЕСУ / ТАЙМЕРА
+       ========================================================================= */
+    .top-bar {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .college-banner {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .top-bar-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .test-title-mini {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-primary);
+    }
+
+    .hud-pill.level-pill {
+      background: var(--bg-accent-soft);
+      border-color: #93c5fd;
+      color: var(--accent);
+    }
+
+    .hud-pill.timer-pill {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-pill.timer-pill.warning {
+      background: var(--danger-border);
+      border-color: var(--danger-border);
+      color: #ffffff;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #2563eb);
+      transition: width 0.3s ease;
+    }
+
+    /* =========================================================================
+       ОСНОВНІ КАРТКИ ЕКРАНІВ
+       ========================================================================= */
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1.main-title {
+      font-size: 28px;
+      line-height: 1.28;
+      margin: 6px 0 14px;
+      color: var(--text-primary);
+    }
+
+    h2.section-heading {
+      font-size: 22px;
+      line-height: 1.35;
+      margin: 0 0 14px;
+      color: var(--text-primary);
+    }
+
+    .lead-text {
+      font-size: 18px;
+      color: var(--text-secondary);
+      margin: 0 0 22px;
+    }
+
+    /* Інформаційна сітка на старті */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .info-box {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .info-box-label {
+      font-size: 17px;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .info-box-val {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Форма вводу даних студента */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .req-star {
+      color: var(--danger-border);
+    }
+
+    .text-input,
+    .select-input {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input:focus,
+    .select-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16);
+    }
+
+    .error-banner {
+      display: none;
+      background: var(--danger-bg);
+      border: 2px solid var(--danger-border);
+      color: var(--danger-text);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .error-banner.visible {
+      display: block;
+    }
+
+    .resume-banner {
+      display: none;
+      background: var(--warn-bg);
+      border: 2px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .resume-banner.visible {
+      display: block;
+    }
+
+    /* Банер переходу між рівнями */
+    .level-transition-banner {
+      display: none;
+      background: var(--bg-accent-soft);
+      border: 2px solid var(--accent);
+      color: var(--text-primary);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .level-transition-banner.visible {
+      display: block;
+    }
+
+    /* =========================================================================
+       КАРТКА ЗАПИТАННЯ ТА ВАРІАНТИ ВІДПОВІДЕЙ
+       ========================================================================= */
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .q-points {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .question-text {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-primary);
+      margin: 0 0 20px;
+    }
+
+    .question-hint {
+      font-size: 17px;
+      color: var(--text-secondary);
+      background: var(--bg-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 18px;
+    }
+
+    /* Варіанти одиночного та множинного вибору */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 18px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      min-height: 56px;
+    }
+
+    .option-card:hover {
+      border-color: var(--accent);
+      background: #f8faff;
+    }
+
+    .option-card.selected {
+      border-color: var(--accent);
+      background: var(--bg-accent-soft);
+    }
+
+    .option-card input {
+      margin-top: 4px;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .option-label-text {
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Відповідність (1-4 -> А-Д) */
+    .match-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .match-legend {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .match-legend-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .match-legend-item {
+      font-size: 17px;
+      line-height: 1.45;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    .match-legend-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .match-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .match-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+    }
+
+    .match-premise {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      flex: 1 1 260px;
+    }
+
+    .letter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-chip-btn {
+      min-width: 48px;
+      min-height: 46px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 700;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .choice-chip-btn:hover {
+      border-color: var(--accent);
+      background: #f1f5ff;
+    }
+
+    .choice-chip-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Послідовність (кнопки вгору/вниз + вибір позиції 1-4) */
+    .sequence-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sequence-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+    }
+
+    .seq-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1 1 360px;
+    }
+
+    .seq-order-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .seq-text {
+      font-size: 18px;
+      line-height: 1.42;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .seq-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .move-btn {
+      min-width: 46px;
+      min-height: 46px;
+      padding: 6px 12px;
+      font-size: 19px;
+      font-weight: 700;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .move-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+    }
+
+    .move-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Вибір у тексті */
+    .cloze-box {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      font-size: 19px;
+      line-height: 1.7;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+
+    .cloze-selectors {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cloze-slot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .cloze-slot-label {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Пошук на зображенні (вбудована SVG ілюстрація) */
+    .visual-stage {
+      margin-bottom: 18px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #e2e8f0;
+    }
+
+    .visual-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+    }
+
+    .visual-caption {
+      padding: 10px 16px;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      font-size: 17px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       КНОПКИ НАВІГАЦІЇ ТА ДІЙ
+       ========================================================================= */
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px 24px;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.08s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-soft);
+      border-color: var(--text-secondary);
+    }
+
+    .btn-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    /* =========================================================================
+       ФІНАЛЬНИЙ ЗВІТ ТА РОЗБІР ПОМИЛОК
+       ========================================================================= */
+    .summary-hero {
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .summary-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 17px;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .levels-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .level-stat-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 17px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .review-item {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+    }
+
+    .review-item.is-correct {
+      border-color: var(--success-border);
+      background: #f6fef9;
+    }
+
+    .review-item.is-wrong {
+      border-color: var(--danger-border);
+      background: #fff8f8;
+    }
+
+    .review-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .status-badge-ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 17px;
+    }
+
+    .status-badge-bad {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 17px;
+    }
+
+    .review-line {
+      font-size: 17px;
+      margin: 6px 0;
+      color: var(--text-secondary);
+    }
+
+    .review-line strong {
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       АДАПТАЦІЯ ПІД СМАРТФОНИ ТА ПЛАНШЕТИ
+       ========================================================================= */
+    @media (max-width: 700px) {
+      html {
+        font-size: 17px;
+      }
+
+      body {
+        font-size: 17px;
+      }
+
+      .app-shell {
+        padding: 12px 10px 36px;
+      }
+
+      .card {
+        padding: 20px 16px;
+        border-radius: var(--radius-md);
+      }
+
+      h1.main-title {
+        font-size: 23px;
+      }
+
+      .question-text {
+        font-size: 19px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .nav-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+
+    /* =========================================================================
+       СТИЛІ ДРУКУ / ЗБЕРЕЖЕННЯ У PDF (@media print)
+       ========================================================================= */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 14pt;
+      }
+
+      .app-shell {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .top-bar,
+      .nav-actions,
+      .no-print {
+        display: none !important;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #999999;
+        padding: 14pt;
+      }
+
+      .review-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #666666;
+        background: #ffffff !important;
+      }
+
+      .protected-zone {
+        user-select: text !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Верхня панель з назвою коледжу, прогресом та таймером -->
+    <header class="top-bar" id="topBar">
+      <div class="college-banner">Харківський машинобудівний фаховий коледж</div>
+      <div class="top-bar-header">
+        <p class="test-title-mini">Україна у роки Другої світової війни і післявоєнного десятиліття</p>
+        <div class="hud-group" id="hudGroup" style="display: none;">
+          <span class="hud-pill level-pill" id="hudLevel">Базовий рівень</span>
+          <span class="hud-pill" id="hudProgress">1 / 30</span>
+          <span class="hud-pill timer-pill" id="hudTimer">60:00</span>
+        </div>
+      </div>
+      <div class="progress-track" id="progressTrack" style="display: none;">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         ЕКРАН 1: СТАРТОВИЙ ЕКРАН
+         ===================================================================== -->
+    <section class="screen active" id="startScreen">
+      <div class="card">
+        <div class="college-banner">Харківський машинобудівний фаховий коледж</div>
+        <h1 class="main-title">Україна у роки Другої світової війни і післявоєнного десятиліття</h1>
+        <p class="lead-text">
+          Інтерактивний тест з історії України (30 запитань, розподілених на три послідовні рівні складності:
+          базовий, середній та поглиблений). Час на виконання — 60 хвилин.
+        </p>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <span class="info-box-label">Кількість запитань</span>
+            <span class="info-box-val">30 (3 рівні по 10)</span>
+          </div>
+          <div class="info-box">
+            <span class="info-box-label">Час виконання</span>
+            <span class="info-box-val">60 хвилин</span>
+          </div>
+          <div class="info-box">
+            <span class="info-box-label">Максимальний бал</span>
+            <span class="info-box-val" id="maxScorePreview">48 балів</span>
+          </div>
+        </div>
+
+        <div class="resume-banner" id="resumeBanner">
+          <div style="font-weight: 700; margin-bottom: 8px;">
+            Знайдено незавершений тест у браузері (<span id="resumeStudentInfo"></span>).
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+            <button type="button" class="btn btn-primary" id="btnResumeTest">Продовжити з того ж місця</button>
+            <button type="button" class="btn btn-secondary" id="btnDiscardSaved">Почати новий тест</button>
+          </div>
+        </div>
+
+        <div class="error-banner" id="startErrorBanner"></div>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label" for="studentNameInput">
+              Прізвище та ім’я <span class="req-star">*</span>
+            </label>
+            <input
+              type="text"
+              id="studentNameInput"
+              class="text-input"
+              placeholder="Наприклад: Коваленко Олександр"
+              autocomplete="name"
+            />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="studentGroupInput">
+              Група <span class="req-star">*</span>
+            </label>
+            <input
+              type="text"
+              id="studentGroupInput"
+              class="text-input"
+              placeholder="Наприклад: КН-21"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="question-hint">
+          <strong>Правила проходження:</strong> запитання виводяться по одному в межах кожного рівня (базовий → середній → поглиблений).
+          Порядок запитань усередині рівня та варіантів відповідей перемішується. Прогрес автоматично зберігається у браузері. Переходи між вкладками фіксуються у звіті.
+        </div>
+
+        <div class="nav-actions" style="border-top: none; padding-top: 8px; margin-top: 12px; justify-content: flex-end;">
+          <button type="button" class="btn btn-primary" id="btnStartTest">Почати</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ЕКРАН 2: ПРОХОДЖЕННЯ ТЕСТУ
+         ===================================================================== -->
+    <section class="screen" id="quizScreen">
+      <div class="level-transition-banner" id="levelTransitionBanner"></div>
+
+      <div class="card protected-zone" id="questionCard">
+        <div class="question-meta">
+          <span class="q-badge" id="qTypeBadge">Тип завдання</span>
+          <span class="q-points" id="qPointsBadge">1 бал</span>
+        </div>
+
+        <div class="error-banner" id="questionErrorBanner"></div>
+
+        <div class="question-text" id="questionText"></div>
+        <div class="question-hint" id="questionHint" style="display: none;"></div>
+
+        <div id="questionInteractiveArea"></div>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-secondary" id="btnPrevQuestion">← Назад</button>
+          <button type="button" class="btn btn-primary" id="btnNextQuestion">Далі →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ЕКРАН 3: ФІНАЛЬНИЙ ЕКРАН ТА ЗВІТ
+         ===================================================================== -->
+    <section class="screen" id="resultScreen">
+      <div class="card">
+        <div class="college-banner">Харківський машинобудівний фаховий коледж</div>
+        <h1 class="main-title">Результати тестування</h1>
+        <p class="lead-text" style="margin-bottom: 14px;">
+          Тема: «Україна у роки Другої світової війни і післявоєнного десятиліття»
+        </p>
+
+        <div class="summary-hero" id="summaryHero"></div>
+
+        <h2 class="section-heading">Результати за рівнями складності</h2>
+        <div class="levels-breakdown" id="levelsBreakdown"></div>
+
+        <div class="nav-actions no-print" style="margin-top: 10px; margin-bottom: 24px; padding-top: 0; border-top: none;">
+          <button type="button" class="btn btn-primary" id="btnPrintPdf">Зберегти звіт / Друк у PDF</button>
+          <button type="button" class="btn btn-secondary" id="btnRestartNew">Пройти тест ще раз</button>
+        </div>
+
+        <h2 class="section-heading">Детальний розбір запитань і помилок</h2>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         ВБУДОВАНІ SVG-ІЛЮСТРАЦІЇ ДЛЯ ЗАПИТАНЬ № 9 ТА № 18
+         ===================================================================== */
+      function getDniproCrossingSvg() {
+        return `
+          <svg viewBox="0 0 800 340" role="img" aria-label="Архівна ілюстрація переправи через Дніпро біля покажчика на Київ">
+            <defs>
+              <linearGradient id="skyDnipro" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#f1f5f9" />
+              </linearGradient>
+              <linearGradient id="riverDnipro" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+            </defs>
+            <rect width="800" height="340" fill="url(#skyDnipro)" />
+            <!-- Дальній берег та силуети міста на пагорбах -->
+            <path d="M0 145 Q 180 125 360 142 T 800 132 L 800 175 L 0 175 Z" fill="#94a3b8" />
+            <rect x="460" y="106" width="24" height="34" fill="#64748b" />
+            <polygon points="456,106 472,88 488,106" fill="#475569" />
+            <rect x="505" y="114" width="38" height="26" fill="#64748b" />
+            <rect x="560" y="108" width="28" height="32" fill="#64748b" />
+            <!-- Широка річка -->
+            <rect x="0" y="165" width="800" height="105" fill="url(#riverDnipro)" />
+            <line x1="90" y1="195" x2="230" y2="195" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="14 10" />
+            <line x1="340" y1="220" x2="540" y2="220" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="18 12" />
+            <line x1="580" y1="248" x2="730" y2="248" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="12 10" />
+            <!-- Понтонна переправа та човен/плот -->
+            <line x1="0" y1="184" x2="800" y2="256" stroke="#1e293b" stroke-width="4" />
+            <g transform="translate(260, 194)">
+              <polygon points="0,16 95,16 82,30 12,30" fill="#1e293b" />
+              <rect x="24" y="4" width="12" height="12" fill="#334155" />
+              <rect x="44" y="2" width="14" height="14" fill="#1e293b" />
+              <rect x="64" y="5" width="10" height="11" fill="#475569" />
+            </g>
+            <!-- Ближній берег -->
+            <path d="M0 255 Q 250 242 520 262 T 800 252 L 800 340 L 0 340 Z" fill="#475569" />
+            <!-- Військовий покажчик напрямку на Київ -->
+            <g transform="translate(610, 148)">
+              <rect x="26" y="34" width="8" height="84" fill="#1e293b" />
+              <polygon points="34,34 148,34 166,52 148,70 34,70" fill="#f8fafc" stroke="#0f172a" stroke-width="3" />
+              <text x="92" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0f172a">
+                КИЇВ
+              </text>
+            </g>
+            <!-- Силуети бійців на березі -->
+            <g fill="#0f172a">
+              <circle cx="145" cy="242" r="7" />
+              <rect x="138" y="250" width="14" height="26" rx="3" />
+              <circle cx="172" cy="245" r="7" />
+              <rect x="165" y="253" width="14" height="25" rx="3" />
+              <circle cx="202" cy="240" r="7" />
+              <rect x="195" y="248" width="14" height="28" rx="3" />
+            </g>
+            <!-- Архівний штамп / рамка -->
+            <rect x="14" y="14" width="772" height="312" fill="none" stroke="#334155" stroke-width="2" opacity="0.55" />
+          </svg>
+        `;
+      }
+
+      function getDniprogesRebuildSvg() {
+        return `
+          <svg viewBox="0 0 800 340" role="img" aria-label="Історична ілюстрація відбудови греблі Дніпрогесу у Запоріжжі">
+            <defs>
+              <linearGradient id="skyDam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#dbeafe" />
+                <stop offset="100%" stop-color="#f8fafc" />
+              </linearGradient>
+              <linearGradient id="waterDam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+            </defs>
+            <rect width="800" height="340" fill="url(#skyDam)" />
+            <!-- Сонце / світло на горизонті -->
+            <circle cx="660" cy="75" r="34" fill="#fde68a" opacity="0.85" />
+            <!-- Вигнута архітектурна гребля ГЕС -->
+            <path d="M50 230 Q 410 115 750 185 L 750 245 Q 410 175 50 275 Z" fill="#64748b" stroke="#1e293b" stroke-width="2.5" />
+            <!-- Бики та прольоти греблі -->
+            <g fill="#334155">
+              <rect x="140" y="182" width="14" height="54" />
+              <rect x="215" y="164" width="14" height="56" />
+              <rect x="290" y="150" width="14" height="56" />
+              <rect x="365" y="142" width="14" height="56" />
+              <rect x="440" y="142" width="14" height="56" />
+              <rect x="515" y="148" width="14" height="56" />
+              <rect x="590" y="158" width="14" height="56" />
+            </g>
+            <!-- Будівельні крани та риштування відновлення -->
+            <g stroke="#0f172a" stroke-width="3" fill="none">
+              <line x1="250" y1="162" x2="250" y2="72" />
+              <line x1="250" y1="72" x2="355" y2="105" />
+              <line x1="355" y1="105" x2="355" y2="148" stroke-dasharray="5 4" />
+              <line x1="485" y1="142" x2="485" y2="58" />
+              <line x1="485" y1="58" x2="380" y2="92" />
+            </g>
+            <!-- Машинний зал ГЕС -->
+            <rect x="90" y="112" width="115" height="58" fill="#475569" stroke="#0f172a" stroke-width="2" />
+            <rect x="102" y="124" width="18" height="24" fill="#cbd5e1" />
+            <rect x="128" y="124" width="18" height="24" fill="#cbd5e1" />
+            <rect x="154" y="124" width="18" height="24" fill="#cbd5e1" />
+            <!-- Нижній б'єф та вода -->
+            <rect x="0" y="245" width="800" height="95" fill="url(#waterDam)" />
+            <path d="M150 222 L 150 262 M225 206 L 225 256 M300 194 L 300 252 M375 188 L 375 250 M450 188 L 450 250 M525 194 L 525 254" stroke="#e2e8f0" stroke-width="4" opacity="0.7" />
+            <!-- Підпис на плашці -->
+            <rect x="24" y="286" width="330" height="36" rx="6" fill="#0f172a" opacity="0.82" />
+            <text x="189" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#ffffff">
+              ЗАПОРІЖЖЯ • ВІДБУДОВА ГЕС
+            </text>
+          </svg>
+        `;
+      }
+
+      /* =====================================================================
+         ПОВНИЙ БАНК ІЗ 30 ЗАПИТАНЬ (3 РІВНІ ПО 10 ЗАПИТАНЬ)
+         ===================================================================== */
+      const QUESTIONS = [
+        // -------------------- I. БАЗОВИЙ РІВЕНЬ (№ 1-10) --------------------
+        {
+          id: 1,
+          level: "basic",
+          levelLabel: "Базовий рівень",
+          type: "single",
+          typeLabel: "З однією правильною відповіддю",
+          points: 1,
+          text: "1. У якому році розпочалися бойові дії Другої світової війни на території Польщі, що безпосередньо торкнулися західноукраїнських земель?",
+          options: [
+            { key: "А", label: "А) 1938 р." },
+            { key: "Б", label: "Б) 1939 р." },
+            { key: "В", label: "В) 1940 р." },
+            { key: "Г", label: "Г) 1941 р." }
+          ],
+          correct: ["Б"],
+          explanation: "Друга світова війна розпочалася 1 вересня 1939 року з нападу Німеччини на Польщу, а вже 17 вересня 1939 року на західноукраїнські землі увійшла Червона армія."
+        },
+        {
+          id: 2,
+          level: "basic",
+          levelLabel: "Базовий рівень",
+          type: "single",
+          typeLabel: "З однією правильною відповіддю",
+          points: 1,
+          text: "2. Як називався німецький план блискавичної війни проти СРСР, у межах якого розпочалося вторгнення в Україну влітку 1941 року?",
+          options: [
+            { key: "А", label: "А) «Ост»" },
+            { key: "Б", label: "Б) «Барбаросса»" },
+            { key: "В", label: "В) «Цитадель»" },
+            { key: "Г", label: "Г) «Блау»" }
+          ],
+          correct: ["Б"],
+          explanation: "План «Барбаросса» передбачав стрімкий розгром СРСР та вихід на лінію Архангельськ — Волга — Астрахань; вторгнення почалося 22 червня 1941 року."
+        },
+        {
+          id: 3,
+          level: "basic",
+          levelLabel: "Базовий рівень",
+          type: "multi",
+          typeLabel: "З декількома правильними відповідями (3 правильні)",
+          points: 2,
+          text: "3. Оберіть три характерні прояви окупаційного режиму нацистської Німеччини на землях України у 1941–1944 рр.:",
+          options: [
+            { key: "А", label: "А) Створення райхскомісаріату «Україна»" },
+            { key: "Б", label: "Б) Масове вивезення молоді на примусові роботи до Німеччини («остарбайтери»)" },
+            { key: "В", label: "В) Відкриття нових українських університетів у кожному обласному центрі" },
+            { key: "Г", label: "Г) Політика масового знищення євреїв (Голокост), ромів та військовополонених" },
+            { key: "Д", label: "Д) Вільний вибір місцевих органів самоврядування на демократичній основі" }
+          ],
+          correct: ["А", "Б", "Г"],
+          explanation: "Нацистський режим запровадив райхскомісаріат «Україна», здійснював геноцид (зокрема Голокост) і вивозив робітників на примусову працю; вищу освіту та самоврядування обмежували."
+        },
+        {
+          id: 4,
+          level: "basic",
+          levelLabel: "Базовий рівень",
+          type: "multi",
+          typeLabel: "З декількома правильними відповідями (2 правильні)",
+          points: 2,
+          text: "4. Оберіть дві українські визвольні / підпільні структури періоду Другої світової війни:",
+          options: [
+            { key: "А", label: "А) Українська повстанська армія (УПА)" },
+            { key: "Б", label: "Б) Організація українських націоналістів (ОУН)" },
+            { key: "В", label: "В) Надзвичайна державна комісія з розслідування злочинів" },
+            { key: "Г", label: "Г) Військова рада Південно-Західного фронту" }
+          ],
+          correct: ["А", "Б"],
+          explanation: "ОУН та створена в роки війни УПА були структурами українського визвольного й підпільного руху, що боролися за незалежну Українську державу."
+        },
+        {
+          id: 5,
+          level: "basic",
+          levelLabel: "Базовий рівень",
+          type: "matching",
+          typeLabel: "На встановлення відповідності",
+          points: 2,
+          text: "5. Установіть відповідність між поняттям / явищем та його значенням:",
+          premises: [
+            { id: "1", label: "1. «Остарбайтери»" },
+            { id: "2", label: "2. Евакуація" },
+            { id: "3", label: "3. «Новий порядок»" },
+            { id: "4", label: "4. Голод 1946–1947 рр." }
+          ],
+          legend: [
+            "А) Система жорстокого окупаційного панування та економічного пограбування, запроваджена нацистами на окупованих територіях",
+            "Б) Примусово вивезені до Німеччини та країн її сателітів робітники з окупованих східних територій",
+            "В) Організоване переміщення людей, заводів, установ і цінностей у тилові райони на початку війни",
+            "Г) Масовий голод у повоєнній Україні, спричинений посухою, воєнною розрухою та жорсткими хлібозаготівлями держави",
+            "Д) Політика передачі колгоспної землі у приватну власність селян у 1945 р."
+          ],
+          choicesLetters: ["А", "Б", "В", "Г", "Д"],
+          correct: { "1": "Б", "2": "В", "3": "А", "4": "Г" },
+          explanation: "Правильна відповідність: 1 — Б («остарбайтери»), 2 — В (евакуація), 3 — А («новий порядок»), 4 — Г (голод 1946–1947 рр.)."
+        },
+        {
+          id: 6,
+          level: "basic",
+          levelLabel: "Базовий рівень",
+          type: "sequence",
+          typeLabel: "На встановлення послідовності",
+          points: 2,
+          text: "6. Розташуйте події у хронологічній послідовності:",
+          items: [
+            { id: "А", label: "А) Початок німецько-радянської війни" },
+            { id: "Б", label: "Б) Повне вигнання нацистських окупантів із території України" },
+            { id: "В", label: "В) Включення Північної Буковини та частини Бессарабії до складу УРСР" },
+            { id: "Г", label: "Г) Завершення Другої світової війни в Європі" }
+          ],
+          correctOrder: ["В", "А", "Б", "Г"],
+          explanation: "Хронологія: включення Північної Буковини та частини Бессарабії до УРСР (червень 1940 р.) → початок німецько-радянської війни (червень 1941 р.) → повне вигнання окупантів з України (жовтень 1944 р.) → завершення війни в Європі (травень 1945 р.)."
+        },
+        {
+          id: 7,
+          level: "basic",
+          levelLabel: "Базовий рівень",
+          type: "cloze",
+          typeLabel: "З вибором правильної відповіді у тексті",
+          points: 2,
+          text: "7. Оберіть правильні варіанти з дужок, щоб завершити речення:",
+          sentenceParts: [
+            "«У листопаді 1943 року війська Червоної армії зайняли ",
+            ", а остаточне звільнення території України від німецьких військ відбулося у ",
+            "»."
+          ],
+          slots: [
+            { id: "s1", label: "Перший пропуск (місто у листопаді 1943 р.):", options: ["Київ", "Одесу"] },
+            { id: "s2", label: "Другий пропуск (остаточне звільнення України):", options: ["жовтні 1944 року", "травні 1945 року"] }
+          ],
+          correct: { s1: "Київ", s2: "жовтні 1944 року" },
+          explanation: "Київ було зайнято 6 листопада 1943 року, а повне вигнання нацистських військ із території України завершилося у жовтні 1944 року."
+        },
+        {
+          id: 8,
+          level: "basic",
+          levelLabel: "Базовий рівень",
+          type: "input",
+          typeLabel: "З полем для вводу відповіді",
+          points: 1,
+          text: "8. Впишіть прізвище командира Української повстанської армії (УПА), який очолював її з 1943 року і загинув у бою під Білогорщею у 1950 році:",
+          placeholder: "Введіть прізвище...",
+          acceptedAnswers: ["шухевич", "роман шухевич"],
+          displayAnswer: "Шухевич (Роман Шухевич)",
+          explanation: "Головним командиром УПА та головою Проводу ОУН в Україні був Роман Шухевич (загинув 5 березня 1950 року в Білогорщі поблизу Львова)."
+        },
+        {
+          id: 9,
+          level: "basic",
+          levelLabel: "Базовий рівень",
+          type: "image_search",
+          typeLabel: "Пошук на зображенні",
+          points: 1,
+          text: "9. Розгляньте архівну фотографію переправи радянських військ через річку під час боїв за визволення столиці України та вкажіть назву цієї великої річки:",
+          svgHtml: getDniproCrossingSvg(),
+          imageCaption: "Ілюстрація-реконструкція переправи військ через річку на напрямку Києва (осінь 1943 р.)",
+          placeholder: "Введіть назву річки...",
+          acceptedAnswers: ["дніпро", "річка дніпро"],
+          displayAnswer: "Дніпро",
+          explanation: "Восени 1943 року розгорнулася битва за Дніпро — форсування річки стало ключовим етапом визволення Києва."
+        },
+        {
+          id: 10,
+          level: "basic",
+          levelLabel: "Базовий рівень",
+          type: "single",
+          typeLabel: "З однією правильною відповіддю",
+          points: 1,
+          text: "10. У якому році відбулося повне вигнання нацистських військ із території сучасної України?",
+          options: [
+            { key: "А", label: "А) 1942 р." },
+            { key: "Б", label: "Б) 1943 р." },
+            { key: "В", label: "В) 1944 р." },
+            { key: "Г", label: "Г) 1945 р." }
+          ],
+          correct: ["В"],
+          explanation: "Повне вигнання нацистських окупантів із території сучасної України завершилося у жовтні 1944 року (після боїв у Закарпатті)."
+        },
+
+        // -------------------- II. СЕРЕДНІЙ РІВЕНЬ (№ 11-20) --------------------
+        {
+          id: 11,
+          level: "medium",
+          levelLabel: "Середній рівень",
+          type: "single",
+          typeLabel: "З однією правильною відповіддю",
+          points: 1,
+          text: "11. Яка з подій відбулася восени 1941 року під час оборонних боїв в Україні?",
+          options: [
+            { key: "А", label: "А) Корсунь-Шевченківська операція" },
+            { key: "Б", label: "Б) Оборона Києва та трагічне оточення Південно-Західного фронту" },
+            { key: "В", label: "В) Битва за Дніпро восени 1943 р." },
+            { key: "Г", label: "Г) Львівсько-Сандомирська операція" }
+          ],
+          correct: ["Б"],
+          explanation: "Київська оборонна операція тривала влітку — у вересні 1941 року й завершилася оточенням значних сил Південно-Західного фронту."
+        },
+        {
+          id: 12,
+          level: "medium",
+          levelLabel: "Середній рівень",
+          type: "multi",
+          typeLabel: "З декількома правильними відповідями (3 правильні)",
+          points: 2,
+          text: "12. Які наслідки мала Друга світова війна для України? Оберіть три правильні відповіді:",
+          options: [
+            { key: "А", label: "А) Величезні людські втрати та руйнування міст, сіл і промислових підприємств" },
+            { key: "Б", label: "Б) Входження Закарпаття до складу УРСР у 1945 р." },
+            { key: "В", label: "В) Повне відновлення дореволюційних кордонів Російської імперії" },
+            { key: "Г", label: "Г) Зростання ролі та авторитету УРСР на міжнародній арені через участь у створенні ООН" },
+            { key: "Д", label: "Д) Ліквідація колгоспної системи у 1946 р." }
+          ],
+          correct: ["А", "Б", "Г"],
+          explanation: "Війна принесла мільйонні втрати й руйнування, змінила кордони (включення Закарпаття у 1945 р.) та вивела УРСР до співзасновниць ООН."
+        },
+        {
+          id: 13,
+          level: "medium",
+          levelLabel: "Середній рівень",
+          type: "multi",
+          typeLabel: "З декількома правильними відповідями (3 правильні)",
+          points: 2,
+          text: "13. Оберіть три характерні риси відбудови народного господарства УРСР у 1945–1950 рр. (четверта п'ятирічка):",
+          options: [
+            { key: "А", label: "А) Опора передусім на власні ресурси та прискорене відновлення важкої промисловості" },
+            { key: "Б", label: "Б) Використання праці військовополонених і репатріантів" },
+            { key: "В", label: "В) Переважне фінансування житлового будівництва та сільського господарства перед металургією й енергетикою" },
+            { key: "Г", label: "Г) Збереження жорсткого централізованого планування та колгоспного ладу" },
+            { key: "Д", label: "Д) Вільна конвертованість радянського рубля на світових біржах" }
+          ],
+          correct: ["А", "Б", "Г"],
+          explanation: "Післявоєнна відбудова спиралася на власні ресурси, пріоритет важкої індустрії, жорстке централізоване планування, колгоспну систему та примусову/підконтрольну працю."
+        },
+        {
+          id: 14,
+          level: "medium",
+          levelLabel: "Середній рівень",
+          type: "matching",
+          typeLabel: "На встановлення відповідності",
+          points: 2,
+          text: "14. Установіть відповідність між діячем / постаттю та його роллю чи долею в роки війни або післявоєнного десятиліття:",
+          premises: [
+            { id: "1", label: "1. Роман Шухевич" },
+            { id: "2", label: "2. Дмитро Мануїльський" },
+            { id: "3", label: "3. Василь Барка" },
+            { id: "4", label: "4. Сидір Ковпак" }
+          ],
+          legend: [
+            "А) Керівник делегації УРСР на Сан-Франциській конференції 1945 р., де засновувалася ООН",
+            "Б) Головний командир УПА, керівник збройного підпілля ОУН",
+            "В) Письменник-емігрант, автор роману «Жовтий князь» про Голодомор 1932–1933 рр.",
+            "Г) Командир одного з найбільших радянських партизанських з'єднань, що здійснило рейди в Правобережну Україну та Карпати",
+            "Д) Голова Ради Міністрів УРСР у 1946–1954 рр."
+          ],
+          choicesLetters: ["А", "Б", "В", "Г", "Д"],
+          correct: { "1": "Б", "2": "А", "3": "В", "4": "Г" },
+          explanation: "Правильна відповідність: 1 — Б (Р. Шухевич), 2 — А (Д. Мануїльський), 3 — В (В. Барка), 4 — Г (С. Ковпак)."
+        },
+        {
+          id: 15,
+          level: "medium",
+          levelLabel: "Середній рівень",
+          type: "sequence",
+          typeLabel: "На встановлення послідовності",
+          points: 2,
+          text: "15. Розташуйте події у хронологічній послідовності:",
+          items: [
+            { id: "А", label: "А) Підписання договору між СРСР і Чехословаччиною про передачу Закарпатської України до УРСР" },
+            { id: "Б", label: "Б) Входження УРСР до числа держав — співзасновниць ООН" },
+            { id: "В", label: "В) Проведення грошової реформи 1947 року та скасування карткової системи" },
+            { id: "Г", label: "Г) Початок операції «Вісла» (примусове переселення українців із Закерзоння)" }
+          ],
+          correctOrder: ["Б", "А", "Г", "В"],
+          explanation: "Хронологія: входження до співзасновниць ООН (1945 р.) → договір про Закарпаття (червень 1945 р.) → операція «Вісла» (весна–літо 1947 р.) → грошова реформа і скасування карток (грудень 1947 р.)."
+        },
+        {
+          id: 16,
+          level: "medium",
+          levelLabel: "Середній рівень",
+          type: "cloze",
+          typeLabel: "З вибором правильної відповіді у тексті",
+          points: 2,
+          text: "16. Оберіть правильні варіанти з дужок:",
+          sentenceParts: [
+            "«У післявоєнний період в Україні посилився ідеологічний тиск на культуру та науку: кампанію цькування митців, зокрема поетів і письменників, пов'язували з постановою ЦК КП(б)У 1946 року про журнал ",
+            ", а боротьбу проти «низькопоклонства перед Заходом» у науці та мистецтві називали кампанією проти ",
+            "»."
+          ],
+          slots: [
+            { id: "s1", label: "Перший пропуск (журнал, постанова 1946 р.):", options: ["«Вітчизна»", "«Перець»"] },
+            { id: "s2", label: "Другий пропуск (ідеологічна кампанія):", options: ["«космополітизму»", "«ударництва»"] }
+          ],
+          correct: { s1: "«Вітчизна»", s2: "«космополітизму»" },
+          explanation: "У 1946 році з'явилася постанова ЦК КП(б)У про журнал «Вітчизна», а з кінця 1940-х розгорнулася кампанія боротьби проти «безрідного космополітизму»."
+        },
+        {
+          id: 17,
+          level: "medium",
+          levelLabel: "Середній рівень",
+          type: "input",
+          typeLabel: "З полем для вводу відповіді",
+          points: 1,
+          text: "17. Впишіть назву міжнародної організації, до числа співзасновниць якої увійшла УРСР у 1945 році (допускається повна або загальноприйнята абревіатура):",
+          placeholder: "Введіть назву або абревіатуру...",
+          acceptedAnswers: ["оон", "організація об'єднаних націй", "організація обєднаних націй", "організація об’єднаних націй"],
+          displayAnswer: "ООН (Організація Об'єднаних Націй)",
+          explanation: "У 1945 році Українська РСР стала однією з держав — співзасновниць Організації Об'єднаних Націй (ООН)."
+        },
+        {
+          id: 18,
+          level: "medium",
+          levelLabel: "Середній рівень",
+          type: "image_search",
+          typeLabel: "Пошук на зображенні",
+          points: 1,
+          text: "18. Розгляньте історичну фотографію післявоєнних відновлювальних робіт у Запоріжжі та вкажіть назву гідроелектростанції, яку відбудовували після руйнувань війни:",
+          svgHtml: getDniprogesRebuildSvg(),
+          imageCaption: "Ілюстрація-реконструкція відбудови греблі та машинного залу ГЕС у Запоріжжі після війни",
+          placeholder: "Введіть назву ГЕС...",
+          acceptedAnswers: ["дніпрогес", "дніпровська гідроелектростанція", "дніпровська гес"],
+          displayAnswer: "Дніпрогес (Дніпровська гідроелектростанція)",
+          explanation: "Після руйнувань у 1941 та 1943 роках Дніпровську гідроелектростанцію (Дніпрогес) у Запоріжжі відбудовували в роки четвертої п'ятирічки."
+        },
+        {
+          id: 19,
+          level: "medium",
+          levelLabel: "Середній рівень",
+          type: "multi",
+          typeLabel: "З декількома правильними відповідями (2 правильні)",
+          points: 2,
+          text: "19. Які зміни відбулися у становищі церков і релігійних організацій в Україні в роки війни та перше повоєнне десятиліття? Оберіть дві правильні відповіді:",
+          options: [
+            { key: "А", label: "А) Тимчасове послаблення антирелігійних переслідувань у 1943–1945 рр. з дозволом відкрити частину храмів під контролем держави" },
+            { key: "Б", label: "Б) Ліквідація Української греко-католицької церкви (УГКЦ) на Львівському псевдособорі 1946 р. та приєднання її структур до РПЦ" },
+            { key: "В", label: "В) Повна свобода місіонерської діяльності та створення незалежних церковних юрисдикцій без державного нагляду" },
+            { key: "Г", label: "Г) Повернення усього конфіскованого в 1920–1930-х рр. церковного майна" }
+          ],
+          correct: ["А", "Б"],
+          explanation: "Радянська влада тимчасово пом'якшила релігійну політику під час війни під жорстким контролем, а в 1946 році провела Львівський псевдособор для ліквідації УГКЦ."
+        },
+        {
+          id: 20,
+          level: "medium",
+          levelLabel: "Середній рівень",
+          type: "single",
+          typeLabel: "З однією правильною відповіддю",
+          points: 1,
+          text: "20. Який історичний регіон увійшов до складу УРСР у червні 1945 року за радянсько-чехословацьким договором?",
+          options: [
+            { key: "А", label: "А) Північна Буковина" },
+            { key: "Б", label: "Б) Закарпатська Україна" },
+            { key: "В", label: "В) Холмщина" },
+            { key: "Г", label: "Г) Надсяння" }
+          ],
+          correct: ["Б"],
+          explanation: "29 червня 1945 року було підписано договір між СРСР та Чехословаччиною про передачу Закарпатської України до складу Української РСР."
+        },
+
+        // -------------------- III. ПОГЛИБЛЕНИЙ РІВЕНЬ (№ 21-30) --------------------
+        {
+          id: 21,
+          level: "advanced",
+          levelLabel: "Поглиблений рівень",
+          type: "multi",
+          typeLabel: "З декількома правильними відповідями (3 правильні)",
+          points: 2,
+          text: "21. Оберіть три фактори, які визначали специфіку національно-визвольного руху в західноукраїнських землях у 1941–1945 рр.:",
+          options: [
+            { key: "А", label: "А) Прагнення досягти незалежної Української держави, спираючись переважно на власні сили після розчарування в нацистській політиці" },
+            { key: "Б", label: "Б) Одночасне протистояння з нацистською окупаційною адміністрацією та радянською владою" },
+            { key: "В", label: "В) Відмова від збройної боротьби та повна інтеграція у структури Червоної армії" },
+            { key: "Г", label: "Г) Трагічний міжетнічний конфлікт на Волині та в Галичині між українським і польським підпіллям та населенням" },
+            { key: "Д", label: "Д) Підтримка з боку уряду США та Великої Британії масштабними десантами з повітря" }
+          ],
+          correct: ["А", "Б", "Г"],
+          explanation: "Визвольний рух (ОУН–УПА) діяв в умовах боротьби на два фронти (проти нацистів і радянського режиму), спирався на власні сили та зіткнувся з трагічним українсько-польським конфліктом."
+        },
+        {
+          id: 22,
+          level: "advanced",
+          levelLabel: "Поглиблений рівень",
+          type: "multi",
+          typeLabel: "З декількома правильними відповідями (2 правильні)",
+          points: 2,
+          text: "22. Які твердження точно характеризують наслідки депортацій та примусових переселень 1944–1947 рр. для населення України? Оберіть дві правильні відповіді:",
+          options: [
+            { key: "А", label: "А) Депортація кримських татар у травні 1944 р. призвела до величезних людських втрат і знищення їхньої традиційної автономії та культури в Криму" },
+            { key: "Б", label: "Б) Примусові переселення етнічних українців із Закерзоння (зокрема під час операції «Вісла» 1947 р.) супроводжувалися розпорошенням громади на західних і північних землях Польщі" },
+            { key: "В", label: "В) Усі депортовані народи отримали повну фінансову компенсацію та право повернутися додому вже у 1945 р." },
+            { key: "Г", label: "Г) Примусові переселення відбувалися виключно за добровільною згодою всіх родин" }
+          ],
+          correct: ["А", "Б"],
+          explanation: "Депортація кримських татар у травні 1944 р. та виселення українців із Закерзоння (зокрема операція «Вісла» 1947 р.) були примусовими й мали тяжкі демографічні та культурні наслідки."
+        },
+        {
+          id: 23,
+          level: "advanced",
+          levelLabel: "Поглиблений рівень",
+          type: "matching",
+          typeLabel: "На встановлення відповідності",
+          points: 2,
+          text: "23. Установіть відповідність між подією / операцією Другої світової війни на теренах України та її значенням:",
+          premises: [
+            { id: "1", label: "1. Корсунь-Шевченківська операція (січень — лютий 1944 р.)" },
+            { id: "2", label: "2. Битва за Дніпро (серпень — грудень 1943 р.)" },
+            { id: "3", label: "3. Проголошення «Акта відновлення Української Держави» у Львові (30 червня 1941 р.)" },
+            { id: "4", label: "4. Вигнання нацистських військ із Закарпаття (жовтень 1944 р.)" }
+          ],
+          legend: [
+            "А) Оточення та розгром великого угруповання німецьких військ у Правобережній Україні; радянська пропаганда називала її «другим Сталінградом»",
+            "Б) Форсування Дніпра та визволення Києва, що стало переломним етапом у боротьбі за Лівобережну й значну частину Правобережної України",
+            "В) Спроба бандерівського крила ОУН проголосити незалежну державу на початку війни, що наштовхнулася на арешти лідерів і репресії з боку нацистів",
+            "Г) Завершальний етап вигнання німецьких та угорських військ із території сучасної України",
+            "Д) Підписання капітуляції Німеччини в Берліні у травні 1945 р."
+          ],
+          choicesLetters: ["А", "Б", "В", "Г", "Д"],
+          correct: { "1": "А", "2": "Б", "3": "В", "4": "Г" },
+          explanation: "Правильна відповідність: 1 — А (Корсунь-Шевченківська операція), 2 — Б (Битва за Дніпро), 3 — В (Акт 30 червня 1941 р.), 4 — Г (вигнання окупантів із Закарпаття)."
+        },
+        {
+          id: 24,
+          level: "advanced",
+          levelLabel: "Поглиблений рівень",
+          type: "sequence",
+          typeLabel: "На встановлення послідовності",
+          points: 2,
+          text: "24. Розташуйте події у хронологічній послідовності:",
+          items: [
+            { id: "А", label: "А) Проголошення «Акта відновлення Української Держави» у Львові" },
+            { id: "Б", label: "Б) Депортація кримських татар із Криму" },
+            { id: "В", label: "В) Прийняття постанови ЦК КП(б)У про ідеологічні перекручення в літературі та мистецтві (серпень 1946 р.)" },
+            { id: "Г", label: "Г) Завершення Корсунь-Шевченківської операції" }
+          ],
+          correctOrder: ["А", "Г", "Б", "В"],
+          explanation: "Хронологія: «Акт відновлення Української Держави» (30 червня 1941 р.) → завершення Корсунь-Шевченківської операції (лютий 1944 р.) → депортація кримських татар (травень 1944 р.) → постанова ЦК КП(б)У (серпень 1946 р.)."
+        },
+        {
+          id: 25,
+          level: "advanced",
+          levelLabel: "Поглиблений рівень",
+          type: "cloze",
+          typeLabel: "З вибором правильної відповіді у тексті",
+          points: 2,
+          text: "25. Оберіть правильні варіанти з дужок:",
+          sentenceParts: [
+            "«У 1944–1946 роках між урядом УРСР та Польським комітетом національного визволення відбувався примусовий / організований взаємний обмін населенням, унаслідок якого сотні тисяч українців переселили з Польщі до УРСР, а поляків — із України до Польщі; водночас у 1947 році польська влада провела операцію ",
+            ", що остаточно розсіяла українське населення в Польщі, а в УРСР сталінський режим придушував збройне підпілля ",
+            "»."
+          ],
+          slots: [
+            { id: "s1", label: "Перший пропуск (операція 1947 року в Польщі):", options: ['"Вісла"', '"Багратіон"'] },
+            { id: "s2", label: "Другий пропуск (збройне підпілля в УРСР):", options: ['"УПА"', '"Армії Крайової"'] }
+          ],
+          correct: { s1: '"Вісла"', s2: '"УПА"' },
+          explanation: "У 1947 році в Польщі провели операцію «Вісла», а в УРСР радянські каральні органи боролися проти збройного підпілля ОУН та УПА."
+        },
+        {
+          id: 26,
+          level: "advanced",
+          levelLabel: "Поглиблений рівень",
+          type: "input",
+          typeLabel: "З полем для вводу відповіді",
+          points: 1,
+          text: "26. Впишіть назву акції 1947 року, здійсненої польською владою з метою розсіяння та асиміляції українського населення на північних і західних землях Польщі:",
+          placeholder: "Введіть назву операції...",
+          acceptedAnswers: ["вісла", "операція вісла", "акція вісла"],
+          displayAnswer: "Вісла (операція «Вісла»)",
+          explanation: "Операція «Вісла» (квітень — липень 1947 р.) мала на меті примусове розселення українців із Закерзоння на північні та західні землі Польщі."
+        },
+        {
+          id: 27,
+          level: "advanced",
+          levelLabel: "Поглиблений рівень",
+          type: "matching",
+          typeLabel: "На встановлення відповідності",
+          points: 2,
+          text: "27. Установіть відповідність між явищем / репресивною практикою 1941–1953 рр. та його змістом:",
+          premises: [
+            { id: "1", label: "1. «Фільтраційні табори» (перевірочно-фільтраційні пункти)" },
+            { id: "2", label: "2. «Львівський псевдособор» (березень 1946 р.)" },
+            { id: "3", label: "3. «Кампанія проти космополітизму»" },
+            { id: "4", label: "4. «Колгоспне рабство» (у повоєнні роки)" }
+          ],
+          legend: [
+            "А) Інспіроване радянськими спецслужбами зібрання, яке оголосило про саморозпуск УГКЦ та приєднання її парафій до РПЦ",
+            "Б) Перевірки колишніх військовополонених, «остарбайтерів» і цивільних осіб, які перебували в окупації, часто супроводжувалися табірним ув'язненням",
+            "В) Ідеологічна кампанія боротьби проти «безрідного космополітизму» та західних впливів, що супроводжувалася звільненнями й арештами діячів культури і науки",
+            "Г) Система примусової праці колгоспників за низьку або символічну оплату («трудодні») без паспортів і права вільного виїзду",
+            "Д) Створення багатопартійної парламентської коаліції в УРСР у 1947 р."
+          ],
+          choicesLetters: ["А", "Б", "В", "Г", "Д"],
+          correct: { "1": "Б", "2": "А", "3": "В", "4": "Г" },
+          explanation: "Правильна відповідність: 1 — Б (фільтраційні табори), 2 — А (Львівський псевдособор), 3 — В (кампанія проти космополітизму), 4 — Г (система примусової праці на селі)."
+        },
+        {
+          id: 28,
+          level: "advanced",
+          levelLabel: "Поглиблений рівень",
+          type: "sequence",
+          typeLabel: "На встановлення послідовності",
+          points: 2,
+          text: "28. Розташуйте події у хронологічній послідовності:",
+          items: [
+            { id: "А", label: "А) Визволення Києва від нацистських окупантів" },
+            { id: "Б", label: "Б) Початок масового голоду в Україні у повоєнні роки (1946 р.)" },
+            { id: "В", label: "В) Проведення грошової реформи та скасування карткової системи в СРСР (грудень 1947 р.)" },
+            { id: "Г", label: "Г) Початок німецько-радянської війни" }
+          ],
+          correctOrder: ["Г", "А", "Б", "В"],
+          explanation: "Хронологія: початок німецько-радянської війни (червень 1941 р.) → визволення Києва (листопад 1943 р.) → початок повоєнного голоду (1946 р.) → грошова реформа і скасування карток (грудень 1947 р.)."
+        },
+        {
+          id: 29,
+          level: "advanced",
+          levelLabel: "Поглиблений рівень",
+          type: "single",
+          typeLabel: "З однією правильною відповіддю",
+          points: 1,
+          text: "29. Яка головна особливість суспільно-політичного життя УРСР у 1945–1953 рр.?",
+          options: [
+            { key: "А", label: "А) Перехід до демократичної багатопартійної системи" },
+            { key: "Б", label: "Б) Відновлення та посилення сталінського тоталітарного режиму з поєднанням господарської відбудови, ідеологічного тиску й репресій" },
+            { key: "В", label: "В) Повна незалежність УРСР у зовнішній і внутрішній політиці" },
+            { key: "Г", label: "Г) Ліквідація державної власності на великі заводи та шахти" }
+          ],
+          correct: ["Б"],
+          explanation: "У післявоєнне десятиліття (до смерті Й. Сталіна у 1953 р.) відбувалося відновлення й посилення тоталітарної системи, жорсткого ідеологічного контролю та репресій."
+        },
+        {
+          id: 30,
+          level: "advanced",
+          levelLabel: "Поглиблений рівень",
+          type: "single",
+          typeLabel: "З однією правильною відповіддю",
+          points: 1,
+          text: "30. Який вплив мала участь УРСР у міжнародних відносинах після 1945 року?",
+          options: [
+            { key: "А", label: "А) УРСР стала самостійним суб'єктом міжнародного права у багатьох форматах (зокрема як співзасновниця ООН), але її реальна зовнішня політика залишалася підконтрольною керівництву СРСР і Москви" },
+            { key: "Б", label: "Б) УРСР уклала самостійні військові союзи із західними державами проти СРСР" },
+            { key: "В", label: "В) УРСР вийшла зі складу СРСР наприкінці 1940-х рр." },
+            { key: "Г", label: "Г) УРСР отримала повний контроль над зовнішньою торгівлею всього СРСР" }
+          ],
+          correct: ["А"],
+          explanation: "Участь в ООН та конституційні зміни розширили формальну міжнародну суб'єктність УРСР, проте реальні зовнішньополітичні рішення визначалися союзним центром у Москві."
+        }
+      ];
+
+      const LEVEL_ORDER = ["basic", "medium", "advanced"];
+      const LEVEL_NAMES = {
+        basic: "Базовий рівень",
+        medium: "Середній рівень",
+        advanced: "Поглиблений рівень"
+      };
+      const TOTAL_SECONDS = 60 * 60; // 60 хвилин
+      const STORAGE_KEY = "hmfk_history_ww2_postwar_test_v1";
+
+      const MAX_SCORE = QUESTIONS.reduce((sum, q) => sum + q.points, 0);
+      document.getElementById("maxScorePreview").textContent = `${MAX_SCORE} балів`;
+
+      /* =====================================================================
+         СТАН ПРОГРАМИ ТА АВТОЗБЕРЕЖЕННЯ (localStorage)
+         ===================================================================== */
+      let state = null;
+      let timerInterval = null;
+      let lastTabLeaveTimestamp = 0;
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function createInitialAnswerForQuestion(q) {
+        if (q.type === "single") {
+          return { selected: null };
+        }
+        if (q.type === "multi") {
+          return { selected: [] };
+        }
+        if (q.type === "matching") {
+          const map = {};
+          q.premises.forEach((p) => {
+            map[p.id] = null;
+          });
+          return { map: map };
+        }
+        if (q.type === "sequence") {
+          // Початково перемішуємо елементи так, щоб вони не були одразу у готовому правильному порядку
+          let shuffledIds = shuffleArray(q.items.map((it) => it.id));
+          if (shuffledIds.join(",") === q.correctOrder.join(",")) {
+            shuffledIds = q.items.map((it) => it.id).reverse();
+          }
+          return { order: shuffledIds };
+        }
+        if (q.type === "cloze") {
+          const slots = {};
+          q.slots.forEach((sl) => {
+            slots[sl.id] = null;
+          });
+          return { slots: slots };
+        }
+        if (q.type === "input" || q.type === "image_search") {
+          return { value: "" };
+        }
+        return {};
+      }
+
+      function buildShuffledQuestionList() {
+        const ordered = [];
+        LEVEL_ORDER.forEach((lvl) => {
+          const levelQuestions = QUESTIONS.filter((q) => q.level === lvl);
+          const shuffledLevelQs = shuffleArray(levelQuestions).map((q) => {
+            const prepared = {
+              id: q.id,
+              level: q.level,
+              levelLabel: q.levelLabel,
+              type: q.type,
+              typeLabel: q.typeLabel,
+              points: q.points,
+              text: q.text,
+              explanation: q.explanation
+            };
+
+            if (q.type === "single" || q.type === "multi") {
+              prepared.options = shuffleArray(q.options);
+              prepared.correct = q.correct.slice();
+            } else if (q.type === "matching") {
+              prepared.premises = shuffleArray(q.premises);
+              prepared.legend = q.legend.slice();
+              prepared.choicesLetters = q.choicesLetters.slice();
+              prepared.correct = Object.assign({}, q.correct);
+            } else if (q.type === "sequence") {
+              prepared.itemsMap = {};
+              q.items.forEach((it) => {
+                prepared.itemsMap[it.id] = it.label;
+              });
+              prepared.correctOrder = q.correctOrder.slice();
+            } else if (q.type === "cloze") {
+              prepared.sentenceParts = q.sentenceParts.slice();
+              prepared.slots = q.slots.map((sl) => ({
+                id: sl.id,
+                label: sl.label,
+                options: shuffleArray(sl.options)
+              }));
+              prepared.correct = Object.assign({}, q.correct);
+            } else if (q.type === "input") {
+              prepared.placeholder = q.placeholder;
+              prepared.acceptedAnswers = q.acceptedAnswers.slice();
+              prepared.displayAnswer = q.displayAnswer;
+            } else if (q.type === "image_search") {
+              prepared.svgHtml = q.svgHtml;
+              prepared.imageCaption = q.imageCaption;
+              prepared.placeholder = q.placeholder;
+              prepared.acceptedAnswers = q.acceptedAnswers.slice();
+              prepared.displayAnswer = q.displayAnswer;
+            }
+            return prepared;
+          });
+          ordered.push(...shuffledLevelQs);
+        });
+        return ordered;
+      }
+
+      function saveState() {
+        if (!state) return;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ігноруємо помилку квоти сховища у приватному режимі
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function clearSavedState() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // Ігноруємо
+        }
+      }
+
+      /* =====================================================================
+         ПЕРЕМИКАННЯ ЕКРАНІВ ТА ТАЙМЕР
+         ===================================================================== */
+      function showScreen(screenId) {
+        document.querySelectorAll(".screen").forEach((sec) => {
+          sec.classList.remove("active");
+        });
+        const target = document.getElementById(screenId);
+        if (target) {
+          target.classList.add("active");
+        }
+
+        const hudGroup = document.getElementById("hudGroup");
+        const progressTrack = document.getElementById("progressTrack");
+        if (screenId === "quizScreen") {
+          hudGroup.style.display = "flex";
+          progressTrack.style.display = "block";
+        } else {
+          hudGroup.style.display = "none";
+          progressTrack.style.display = "none";
+        }
+      }
+
+      function formatSeconds(sec) {
+        const safe = Math.max(0, Math.floor(sec));
+        const mins = Math.floor(safe / 60);
+        const rem = safe % 60;
+        return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+      }
+
+      function syncRemainingTime() {
+        if (!state || state.status !== "in_progress") return 0;
+        const now = Date.now();
+        const elapsedSec = Math.floor((now - state.lastTickAt) / 1000);
+        if (elapsedSec > 0) {
+          state.remainingSeconds = Math.max(0, state.remainingSeconds - elapsedSec);
+          state.lastTickAt = now;
+          saveState();
+        }
+        return state.remainingSeconds;
+      }
+
+      function updateTimerDisplay() {
+        if (!state) return;
+        const sec = syncRemainingTime();
+        const timerEl = document.getElementById("hudTimer");
+        timerEl.textContent = formatSeconds(sec);
+        if (sec <= 300) {
+          timerEl.classList.add("warning");
+        } else {
+          timerEl.classList.remove("warning");
+        }
+
+        if (sec <= 0 && state.status === "in_progress") {
+          finishTest("Час вичерпано (60 хвилин)");
+        }
+      }
+
+      function startTimerLoop() {
+        stopTimerLoop();
+        if (!state) return;
+        state.lastTickAt = Date.now();
+        saveState();
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+          updateTimerDisplay();
+        }, 1000);
+      }
+
+      function stopTimerLoop() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      /* =====================================================================
+         НОРМАЛІЗАЦІЯ ТА ПЕРЕВІРКА ВІДПОВІДЕЙ
+         ===================================================================== */
+      function normalizeText(str) {
+        if (!str) return "";
+        return String(str)
+          .toLowerCase()
+          .replace(/['’ʼ`]/g, "'")
+          .replace(/[«»"“”]/g, "")
+          .replace(/[.,!?;:()\-–—]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function evaluateQuestion(q, ans) {
+        if (!ans) {
+          return {
+            earned: 0,
+            maxPoints: q.points,
+            isCorrect: false,
+            userSummary: "Відповідь не надано",
+            correctSummary: ""
+          };
+        }
+
+        if (q.type === "single") {
+          const chosen = ans.selected;
+          const expected = q.correct[0];
+          const isCorrect = chosen === expected;
+          const chosenObj = q.options.find((o) => o.key === chosen);
+          const expectedObj = q.options.find((o) => o.key === expected);
+          return {
+            earned: isCorrect ? q.points : 0,
+            maxPoints: q.points,
+            isCorrect,
+            userSummary: chosenObj ? chosenObj.label : "Не обрано",
+            correctSummary: expectedObj ? expectedObj.label : expected
+          };
+        }
+
+        if (q.type === "multi") {
+          const chosenArr = Array.isArray(ans.selected) ? ans.selected.slice().sort() : [];
+          const expectedArr = q.correct.slice().sort();
+          const isCorrect =
+            chosenArr.length === expectedArr.length &&
+            chosenArr.every((val, idx) => val === expectedArr[idx]);
+          return {
+            earned: isCorrect ? q.points : 0,
+            maxPoints: q.points,
+            isCorrect,
+            userSummary: chosenArr.length ? chosenArr.join(", ") : "Не обрано",
+            correctSummary: expectedArr.join(", ")
+          };
+        }
+
+        if (q.type === "matching") {
+          const map = ans.map || {};
+          let allMatched = true;
+          const userParts = [];
+          const correctParts = [];
+
+          // Сортуємо пункти 1..4 для стабільного відображення у звіті
+          const sortedKeys = Object.keys(q.correct).sort();
+          sortedKeys.forEach((k) => {
+            const uVal = map[k] || "—";
+            const cVal = q.correct[k];
+            if (uVal !== cVal) allMatched = false;
+            userParts.push(`${k}—${uVal}`);
+            correctParts.push(`${k}—${cVal}`);
+          });
+
+          return {
+            earned: allMatched ? q.points : 0,
+            maxPoints: q.points,
+            isCorrect: allMatched,
+            userSummary: userParts.join(", "),
+            correctSummary: correctParts.join(", ")
+          };
+        }
+
+        if (q.type === "sequence") {
+          const order = Array.isArray(ans.order) ? ans.order : [];
+          const isCorrect =
+            order.length === q.correctOrder.length &&
+            order.every((val, idx) => val === q.correctOrder[idx]);
+          return {
+            earned: isCorrect ? q.points : 0,
+            maxPoints: q.points,
+            isCorrect,
+            userSummary: order.join(" → "),
+            correctSummary: q.correctOrder.join(" → ")
+          };
+        }
+
+        if (q.type === "cloze") {
+          const slots = ans.slots || {};
+          let allOk = true;
+          const uList = [];
+          const cList = [];
+          q.slots.forEach((sl) => {
+            const uVal = slots[sl.id] || "—";
+            const cVal = q.correct[sl.id];
+            if (uVal !== cVal) allOk = false;
+            uList.push(uVal);
+            cList.push(cVal);
+          });
+          return {
+            earned: allOk ? q.points : 0,
+            maxPoints: q.points,
+            isCorrect: allOk,
+            userSummary: uList.join("; "),
+            correctSummary: cList.join("; ")
+          };
+        }
+
+        if (q.type === "input" || q.type === "image_search") {
+          const normUser = normalizeText(ans.value);
+          const isCorrect = q.acceptedAnswers.some((acc) => normalizeText(acc) === normUser);
+          return {
+            earned: isCorrect ? q.points : 0,
+            maxPoints: q.points,
+            isCorrect,
+            userSummary: ans.value && ans.value.trim() ? ans.value.trim() : "Не введено",
+            correctSummary: q.displayAnswer
+          };
+        }
+
+        return {
+          earned: 0,
+          maxPoints: q.points,
+          isCorrect: false,
+          userSummary: "",
+          correctSummary: ""
+        };
+      }
+
+      function validateCurrentAnswer(q, ans) {
+        if (!ans) return "Будь ласка, надайте відповідь на запитання.";
+
+        if (q.type === "single") {
+          if (!ans.selected) return "Оберіть один варіант відповіді.";
+          return null;
+        }
+
+        if (q.type === "multi") {
+          const neededCount = q.correct.length;
+          if (!Array.isArray(ans.selected) || ans.selected.length !== neededCount) {
+            return `Оберіть рівно ${neededCount === 2 ? "дві" : "три"} правильні відповіді.`;
+          }
+          return null;
+        }
+
+        if (q.type === "matching") {
+          const map = ans.map || {};
+          const missing = Object.keys(q.correct).some((k) => !map[k]);
+          if (missing) return "Установіть відповідність для всіх пунктів (1–4).";
+          return null;
+        }
+
+        if (q.type === "sequence") {
+          if (!Array.isArray(ans.order) || ans.order.length !== q.correctOrder.length) {
+            return "Розташуйте всі події у послідовності.";
+          }
+          return null;
+        }
+
+        if (q.type === "cloze") {
+          const slots = ans.slots || {};
+          const missing = q.slots.some((sl) => !slots[sl.id]);
+          if (missing) return "Оберіть варіант для кожного пропуску в тексті.";
+          return null;
+        }
+
+        if (q.type === "input" || q.type === "image_search") {
+          if (!ans.value || !ans.value.trim()) {
+            return "Впишіть відповідь у текстове поле.";
+          }
+          return null;
+        }
+
+        return null;
+      }
+
+      /* =====================================================================
+         ВІДОБРАЖЕННЯ ПОТОЧНОГО ЗАПИТАННЯ
+         ===================================================================== */
+      function renderQuestion() {
+        if (!state) return;
+        const idx = state.currentIndex;
+        const total = state.questions.length;
+        const q = state.questions[idx];
+        const ans = state.answers[q.id];
+
+        // Оновлення HUD та прогресу
+        document.getElementById("hudLevel").textContent = q.levelLabel;
+        document.getElementById("hudProgress").textContent = `${idx + 1} / ${total}`;
+        const pct = Math.round(((idx + 1) / total) * 100);
+        document.getElementById("progressFill").style.width = `${pct}%`;
+
+        // Перевірка банера переходу на новий рівень (при першому питанні середнього або поглибленого рівня)
+        const bannerEl = document.getElementById("levelTransitionBanner");
+        const isFirstOfLevel = idx === 0 || state.questions[idx - 1].level !== q.level;
+        if (isFirstOfLevel && q.level !== "basic") {
+          bannerEl.textContent = `Перехід до наступного етапу: ${q.levelLabel}. Продовжуємо виконання тесту без виходу.`;
+          bannerEl.classList.add("visible");
+        } else {
+          bannerEl.classList.remove("visible");
+        }
+
+        // Очищення помилки запитання
+        const qErr = document.getElementById("questionErrorBanner");
+        qErr.classList.remove("visible");
+        qErr.textContent = "";
+
+        document.getElementById("qTypeBadge").textContent = q.typeLabel;
+        document.getElementById("qPointsBadge").textContent =
+          `${q.points} ${q.points === 1 ? "бал" : "бали"}`;
+        document.getElementById("questionText").textContent = q.text;
+
+        const hintEl = document.getElementById("questionHint");
+        if (q.type === "sequence") {
+          hintEl.style.display = "block";
+          hintEl.innerHTML =
+            "<strong>Підказка:</strong> скористайтеся кнопками <strong>↑</strong> та <strong>↓</strong>, щоб розташувати події від найранішої (позиція 1) до найпізнішої (позиція 4).";
+        } else if (q.type === "matching") {
+          hintEl.style.display = "block";
+          hintEl.innerHTML =
+            "<strong>Підказка:</strong> для кожного рядка (1–4) натисніть відповідну літеру зі списку варіантів А–Д.";
+        } else {
+          hintEl.style.display = "none";
+        }
+
+        const area = document.getElementById("questionInteractiveArea");
+        area.innerHTML = "";
+
+        if (q.type === "single") {
+          const list = document.createElement("div");
+          list.className = "options-list";
+
+          q.options.forEach((opt) => {
+            const card = document.createElement("label");
+            card.className = "option-card" + (ans.selected === opt.key ? " selected" : "");
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = `single_${q.id}`;
+            radio.value = opt.key;
+            radio.checked = ans.selected === opt.key;
+
+            radio.addEventListener("change", () => {
+              ans.selected = opt.key;
+              saveState();
+              renderQuestion();
+            });
+
+            const span = document.createElement("span");
+            span.className = "option-label-text";
+            span.textContent = opt.label;
+
+            card.appendChild(radio);
+            card.appendChild(span);
+            list.appendChild(card);
+          });
+
+          area.appendChild(list);
+        } else if (q.type === "multi") {
+          const list = document.createElement("div");
+          list.className = "options-list";
+
+          q.options.forEach((opt) => {
+            const isChecked = Array.isArray(ans.selected) && ans.selected.includes(opt.key);
+            const card = document.createElement("label");
+            card.className = "option-card" + (isChecked ? " selected" : "");
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.value = opt.key;
+            cb.checked = isChecked;
+
+            cb.addEventListener("change", () => {
+              if (!Array.isArray(ans.selected)) ans.selected = [];
+              if (cb.checked) {
+                if (!ans.selected.includes(opt.key)) {
+                  ans.selected.push(opt.key);
+                }
+              } else {
+                ans.selected = ans.selected.filter((k) => k !== opt.key);
+              }
+              saveState();
+              renderQuestion();
+            });
+
+            const span = document.createElement("span");
+            span.className = "option-label-text";
+            span.textContent = opt.label;
+
+            card.appendChild(cb);
+            card.appendChild(span);
+            list.appendChild(card);
+          });
+
+          area.appendChild(list);
+        } else if (q.type === "matching") {
+          const wrap = document.createElement("div");
+          wrap.className = "match-container";
+
+          const legendBox = document.createElement("div");
+          legendBox.className = "match-legend";
+          const legendTitle = document.createElement("div");
+          legendTitle.className = "match-legend-title";
+          legendTitle.textContent = "Варіанти для зіставлення:";
+          legendBox.appendChild(legendTitle);
+
+          q.legend.forEach((line) => {
+            const p = document.createElement("div");
+            p.className = "match-legend-item";
+            p.textContent = line;
+            legendBox.appendChild(p);
+          });
+
+          const rowsBox = document.createElement("div");
+          rowsBox.className = "match-rows";
+
+          q.premises.forEach((prem) => {
+            const row = document.createElement("div");
+            row.className = "match-row";
+
+            const premLabel = document.createElement("div");
+            premLabel.className = "match-premise";
+            premLabel.textContent = prem.label;
+
+            const btns = document.createElement("div");
+            btns.className = "letter-buttons";
+
+            q.choicesLetters.forEach((letter) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className =
+                "choice-chip-btn" + (ans.map && ans.map[prem.id] === letter ? " active" : "");
+              btn.textContent = letter;
+              btn.addEventListener("click", () => {
+                if (!ans.map) ans.map = {};
+                ans.map[prem.id] = letter;
+                saveState();
+                renderQuestion();
+              });
+              btns.appendChild(btn);
+            });
+
+            row.appendChild(premLabel);
+            row.appendChild(btns);
+            rowsBox.appendChild(row);
+          });
+
+          wrap.appendChild(legendBox);
+          wrap.appendChild(rowsBox);
+          area.appendChild(wrap);
+        } else if (q.type === "sequence") {
+          const seqList = document.createElement("div");
+          seqList.className = "sequence-list";
+
+          const order = ans.order || q.items.map((i) => i.id);
+
+          order.forEach((itemId, posIdx) => {
+            const row = document.createElement("div");
+            row.className = "sequence-item";
+
+            const left = document.createElement("div");
+            left.className = "seq-left";
+
+            const badge = document.createElement("span");
+            badge.className = "seq-order-badge";
+            badge.textContent = String(posIdx + 1);
+
+            const txt = document.createElement("span");
+            txt.className = "seq-text";
+            txt.textContent = q.itemsMap[itemId];
+
+            left.appendChild(badge);
+            left.appendChild(txt);
+
+            const ctrls = document.createElement("div");
+            ctrls.className = "seq-controls";
+
+            const upBtn = document.createElement("button");
+            upBtn.type = "button";
+            upBtn.className = "move-btn";
+            upBtn.textContent = "↑";
+            upBtn.title = "Перемістити вище";
+            upBtn.disabled = posIdx === 0;
+            upBtn.addEventListener("click", () => {
+              if (posIdx > 0) {
+                const copy = order.slice();
+                const tmp = copy[posIdx - 1];
+                copy[posIdx - 1] = copy[posIdx];
+                copy[posIdx] = tmp;
+                ans.order = copy;
+                saveState();
+                renderQuestion();
+              }
+            });
+
+            const downBtn = document.createElement("button");
+            downBtn.type = "button";
+            downBtn.className = "move-btn";
+            downBtn.textContent = "↓";
+            downBtn.title = "Перемістити нижче";
+            downBtn.disabled = posIdx === order.length - 1;
+            downBtn.addEventListener("click", () => {
+              if (posIdx < order.length - 1) {
+                const copy = order.slice();
+                const tmp = copy[posIdx + 1];
+                copy[posIdx + 1] = copy[posIdx];
+                copy[posIdx] = tmp;
+                ans.order = copy;
+                saveState();
+                renderQuestion();
+              }
+            });
+
+            ctrls.appendChild(upBtn);
+            ctrls.appendChild(downBtn);
+
+            row.appendChild(left);
+            row.appendChild(ctrls);
+            seqList.appendChild(row);
+          });
+
+          area.appendChild(seqList);
+        } else if (q.type === "cloze") {
+          const clozeBox = document.createElement("div");
+          clozeBox.className = "cloze-box";
+
+          // Формуємо текст з підсвіченими пропусками
+          let renderedHtml = "";
+          q.slots.forEach((sl, sIdx) => {
+            const chosen = ans.slots && ans.slots[sl.id];
+            const mark = chosen
+              ? `<strong style="color: var(--accent); text-decoration: underline;">${escapeHtml(chosen)}</strong>`
+              : `<strong style="color: var(--danger-border);">[пропуск ${sIdx + 1}]</strong>`;
+            renderedHtml += escapeHtml(q.sentenceParts[sIdx]) + mark;
+          });
+          renderedHtml += escapeHtml(q.sentenceParts[q.sentenceParts.length - 1] || "");
+          clozeBox.innerHTML = renderedHtml;
+
+          const selectors = document.createElement("div");
+          selectors.className = "cloze-selectors";
+
+          q.slots.forEach((sl) => {
+            const slotRow = document.createElement("div");
+            slotRow.className = "cloze-slot";
+
+            const lbl = document.createElement("span");
+            lbl.className = "cloze-slot-label";
+            lbl.textContent = sl.label;
+
+            const sel = document.createElement("select");
+            sel.className = "select-input";
+            sel.style.maxWidth = "340px";
+
+            const defaultOpt = document.createElement("option");
+            defaultOpt.value = "";
+            defaultOpt.textContent = "— Оберіть варіант —";
+            sel.appendChild(defaultOpt);
+
+            sl.options.forEach((optStr) => {
+              const o = document.createElement("option");
+              o.value = optStr;
+              o.textContent = optStr;
+              if (ans.slots && ans.slots[sl.id] === optStr) {
+                o.selected = true;
+              }
+              sel.appendChild(o);
+            });
+
+            sel.addEventListener("change", () => {
+              if (!ans.slots) ans.slots = {};
+              ans.slots[sl.id] = sel.value || null;
+              saveState();
+              renderQuestion();
+            });
+
+            slotRow.appendChild(lbl);
+            slotRow.appendChild(sel);
+            selectors.appendChild(slotRow);
+          });
+
+          area.appendChild(clozeBox);
+          area.appendChild(selectors);
+        } else if (q.type === "input") {
+          const fg = document.createElement("div");
+          fg.className = "field-group";
+
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.className = "text-input";
+          inp.placeholder = q.placeholder || "Введіть відповідь...";
+          inp.value = ans.value || "";
+
+          inp.addEventListener("input", () => {
+            ans.value = inp.value;
+            saveState();
+          });
+
+          fg.appendChild(inp);
+          area.appendChild(fg);
+        } else if (q.type === "image_search") {
+          const stage = document.createElement("div");
+          stage.className = "visual-stage";
+          stage.innerHTML = q.svgHtml;
+
+          const cap = document.createElement("div");
+          cap.className = "visual-caption";
+          cap.textContent = q.imageCaption;
+          stage.appendChild(cap);
+
+          const fg = document.createElement("div");
+          fg.className = "field-group";
+
+          const lbl = document.createElement("label");
+          lbl.className = "field-label";
+          lbl.textContent = "Ваша відповідь за зображенням:";
+
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.className = "text-input";
+          inp.placeholder = q.placeholder || "Впишіть назву...";
+          inp.value = ans.value || "";
+
+          inp.addEventListener("input", () => {
+            ans.value = inp.value;
+            saveState();
+          });
+
+          fg.appendChild(lbl);
+          fg.appendChild(inp);
+
+          area.appendChild(stage);
+          area.appendChild(fg);
+        }
+
+        // Кнопки Назад / Далі / Завершити
+        const prevBtn = document.getElementById("btnPrevQuestion");
+        const nextBtn = document.getElementById("btnNextQuestion");
+
+        prevBtn.disabled = idx === 0;
+        if (idx === total - 1) {
+          nextBtn.textContent = "Завершити тест ✓";
+        } else {
+          nextBtn.textContent = "Далі →";
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* =====================================================================
+         ЗАВЕРШЕННЯ ТЕСТУ ТА ФОРМУВАННЯ ЗВІТУ
+         ===================================================================== */
+      function finishTest(reasonText) {
+        if (!state) return;
+        stopTimerLoop();
+        syncRemainingTime();
+
+        state.status = "completed";
+        state.finishedAt = new Date().toISOString();
+        state.finishReason = reasonText || "Усі запитання виконано";
+        saveState();
+
+        renderResultReport();
+        showScreen("resultScreen");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderResultReport() {
+        if (!state) return;
+
+        let totalEarned = 0;
+        let correctCount = 0;
+
+        const levelStats = {
+          basic: { earned: 0, max: 0, count: 0, correct: 0 },
+          medium: { earned: 0, max: 0, count: 0, correct: 0 },
+          advanced: { earned: 0, max: 0, count: 0, correct: 0 }
+        };
+
+        const detailedResults = state.questions.map((q) => {
+          const ans = state.answers[q.id];
+          const res = evaluateQuestion(q, ans);
+          totalEarned += res.earned;
+          if (res.isCorrect) correctCount += 1;
+
+          const ls = levelStats[q.level];
+          ls.earned += res.earned;
+          ls.max += res.maxPoints;
+          ls.count += 1;
+          if (res.isCorrect) ls.correct += 1;
+
+          return {
+            question: q,
+            result: res
+          };
+        });
+
+        const percent = MAX_SCORE > 0 ? Math.round((totalEarned / MAX_SCORE) * 100) : 0;
+        const finishedDate = state.finishedAt
+          ? new Date(state.finishedAt).toLocaleString("uk-UA")
+          : new Date().toLocaleString("uk-UA");
+
+        const summaryHero = document.getElementById("summaryHero");
+        summaryHero.innerHTML = `
+          <div style="font-size: 19px; font-weight: 700; margin-bottom: 6px;">
+            Учасник: ${escapeHtml(state.studentName)} &nbsp;|&nbsp; Група: ${escapeHtml(state.studentGroup)}
+          </div>
+          <div style="font-size: 17px; color: var(--text-secondary);">
+            Дата й час завершення: <strong>${escapeHtml(finishedDate)}</strong> &nbsp;•&nbsp; Підстава: <strong>${escapeHtml(state.finishReason || "Завершено")}</strong>
+          </div>
+          <div class="summary-stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Підсумковий бал</span>
+              <span class="stat-value">${totalEarned} / ${MAX_SCORE}</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Правильних відповідей</span>
+              <span class="stat-value">${percent}% (${correctCount} з ${state.questions.length})</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Виходів з активної вкладки</span>
+              <span class="stat-value">${state.tabSwitches || 0}</span>
+            </div>
+          </div>
+        `;
+
+        const levelsBreakdown = document.getElementById("levelsBreakdown");
+        levelsBreakdown.innerHTML = LEVEL_ORDER.map((lvl) => {
+          const ls = levelStats[lvl];
+          const lp = ls.max > 0 ? Math.round((ls.earned / ls.max) * 100) : 0;
+          return `
+            <div class="level-stat-box">
+              <div style="font-weight: 700; margin-bottom: 6px; color: var(--accent);">${LEVEL_NAMES[lvl]}</div>
+              <div>Бали: <strong>${ls.earned} / ${ls.max}</strong> (${lp}%)</div>
+              <div>Точно виконано: <strong>${ls.correct} з ${ls.count}</strong></div>
+            </div>
+          `;
+        }).join("");
+
+        const reviewList = document.getElementById("reviewList");
+        reviewList.innerHTML = detailedResults
+          .map(({ question: q, result: r }) => {
+            const cls = r.isCorrect ? "is-correct" : "is-wrong";
+            const badge = r.isCorrect
+              ? `<span class="status-badge-ok">Правильно (+${r.earned} з ${r.maxPoints} б.)</span>`
+              : `<span class="status-badge-bad">Помилка (0 з ${r.maxPoints} б.)</span>`;
+
+            return `
+              <div class="review-item ${cls}">
+                <div class="review-header">
+                  <span>${escapeHtml(q.text)}</span>
+                  ${badge}
+                </div>
+                <div class="review-line"><strong>Рівень:</strong> ${escapeHtml(q.levelLabel)} • <strong>Тип:</strong> ${escapeHtml(q.typeLabel)}</div>
+                <div class="review-line"><strong>Ваша відповідь:</strong> ${escapeHtml(r.userSummary)}</div>
+                ${
+                  !r.isCorrect
+                    ? `<div class="review-line"><strong>Правильна відповідь:</strong> ${escapeHtml(r.correctSummary)}</div>`
+                    : ""
+                }
+                <div class="review-line"><strong>Пояснення:</strong> ${escapeHtml(q.explanation)}</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      /* =====================================================================
+         ЗАХИСТ ВІД КОПІЮВАННЯ ТА ФІКСАЦІЯ ВИХОДІВ З ВКЛАДКИ
+         ===================================================================== */
+      function setupAntiCheatAndProtection() {
+        // Заборона контекстного меню поза полями вводу
+        document.addEventListener("contextmenu", (e) => {
+          const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+          if (tag === "input" || tag === "textarea" || tag === "select") {
+            return;
+          }
+          e.preventDefault();
+        });
+
+        // Заборона копіювання / вирізання поза полями вводу
+        ["copy", "cut"].forEach((evName) => {
+          document.addEventListener(evName, (e) => {
+            const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+            if (tag === "input" || tag === "textarea") {
+              return;
+            }
+            e.preventDefault();
+          });
+        });
+
+        // Блокування комбінацій Ctrl+C, Ctrl+U, Ctrl+S, F12 тощо
+        document.addEventListener("keydown", (e) => {
+          const key = (e.key || "").toLowerCase();
+          const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+          const isTextField = tag === "input" || tag === "textarea";
+
+          if ((e.ctrlKey || e.metaKey) && (key === "u" || key === "s" || key === "p")) {
+            if (key === "p" && state && state.status === "completed") {
+              return;
+            }
+            e.preventDefault();
+          }
+
+          if ((e.ctrlKey || e.metaKey) && (key === "c" || key === "x" || key === "a") && !isTextField) {
+            e.preventDefault();
+          }
+
+          if (key === "f12") {
+            e.preventDefault();
+          }
+        });
+
+        // Фіксація виходів з активної вкладки браузера під час проходження тесту
+        function recordTabSwitch() {
+          if (!state || state.status !== "in_progress") return;
+          const now = Date.now();
+          // Антидребезг 800 мс (бо visibilitychange і blur часто спрацьовують разом)
+          if (now - lastTabLeaveTimestamp < 800) return;
+          lastTabLeaveTimestamp = now;
+          state.tabSwitches = (state.tabSwitches || 0) + 1;
+          saveState();
+        }
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            recordTabSwitch();
+          }
+        });
+
+        window.addEventListener("blur", () => {
+          recordTabSwitch();
+        });
+      }
+
+      /* =====================================================================
+         ІНІЦІАЛІЗАЦІЯ ТА ОБРОБНИКИ ПОДІЙ
+         ===================================================================== */
+      function beginFreshTest(studentName, studentGroup) {
+        const shuffledQuestions = buildShuffledQuestionList();
+        const answersMap = {};
+        shuffledQuestions.forEach((q) => {
+          answersMap[q.id] = createInitialAnswerForQuestion(q);
+        });
+
+        state = {
+          status: "in_progress",
+          studentName: studentName.trim(),
+          studentGroup: studentGroup.trim(),
+          startedAt: new Date().toISOString(),
+          finishedAt: null,
+          finishReason: null,
+          remainingSeconds: TOTAL_SECONDS,
+          lastTickAt: Date.now(),
+          currentIndex: 0,
+          tabSwitches: 0,
+          questions: shuffledQuestions,
+          answers: answersMap
+        };
+
+        saveState();
+        showScreen("quizScreen");
+        renderQuestion();
+        startTimerLoop();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function initApp() {
+        setupAntiCheatAndProtection();
+
+        const nameInput = document.getElementById("studentNameInput");
+        const groupInput = document.getElementById("studentGroupInput");
+        const startErr = document.getElementById("startErrorBanner");
+        const resumeBanner = document.getElementById("resumeBanner");
+        const resumeInfo = document.getElementById("resumeStudentInfo");
+
+        const saved = loadState();
+        if (saved && saved.status === "in_progress") {
+          resumeInfo.textContent = `${saved.studentName} (${saved.studentGroup}), запитання ${
+            (saved.currentIndex || 0) + 1
+          } з ${saved.questions ? saved.questions.length : 30}`;
+          resumeBanner.classList.add("visible");
+          if (saved.studentName) nameInput.value = saved.studentName;
+          if (saved.studentGroup) groupInput.value = saved.studentGroup;
+        } else if (saved && saved.status === "completed") {
+          state = saved;
+          renderResultReport();
+          showScreen("resultScreen");
+          return;
+        }
+
+        document.getElementById("btnResumeTest").addEventListener("click", () => {
+          if (!saved || saved.status !== "in_progress") return;
+          state = saved;
+          if (!state.remainingSeconds || state.remainingSeconds <= 0) {
+            finishTest("Час вичерпано (60 хвилин)");
+            return;
+          }
+          showScreen("quizScreen");
+          renderQuestion();
+          startTimerLoop();
+        });
+
+        document.getElementById("btnDiscardSaved").addEventListener("click", () => {
+          clearSavedState();
+          state = null;
+          resumeBanner.classList.remove("visible");
+        });
+
+        document.getElementById("btnStartTest").addEventListener("click", () => {
+          const pName = nameInput.value.trim();
+          const pGroup = groupInput.value.trim();
+
+          if (!pName || !pGroup) {
+            startErr.textContent =
+              "Будь ласка, обов'язково заповніть обидва поля: «Прізвище та ім’я» та «Група».";
+            startErr.classList.add("visible");
+            return;
+          }
+
+          startErr.classList.remove("visible");
+          clearSavedState();
+          beginFreshTest(pName, pGroup);
+        });
+
+        document.getElementById("btnPrevQuestion").addEventListener("click", () => {
+          if (!state || state.currentIndex <= 0) return;
+          state.currentIndex -= 1;
+          saveState();
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        document.getElementById("btnNextQuestion").addEventListener("click", () => {
+          if (!state || state.status !== "in_progress") return;
+          const q = state.questions[state.currentIndex];
+          const ans = state.answers[q.id];
+          const qErr = document.getElementById("questionErrorBanner");
+
+          const validationMsg = validateCurrentAnswer(q, ans);
+          if (validationMsg) {
+            qErr.textContent = validationMsg;
+            qErr.classList.add("visible");
+            return;
+          }
+
+          qErr.classList.remove("visible");
+
+          if (state.currentIndex < state.questions.length - 1) {
+            state.currentIndex += 1;
+            saveState();
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            finishTest("Тест виконано повністю");
+          }
+        });
+
+        document.getElementById("btnPrintPdf").addEventListener("click", () => {
+          window.print();
+        });
+
+        document.getElementById("btnRestartNew").addEventListener("click", () => {
+          const prevName = state ? state.studentName : "";
+          const prevGroup = state ? state.studentGroup : "";
+          clearSavedState();
+          state = null;
+          nameInput.value = prevName;
+          groupInput.value = prevGroup;
+          resumeBanner.classList.remove("visible");
+          showScreen("startScreen");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      window.addEventListener("DOMContentLoaded", initApp);
+    })();
+  </script>
+</body>
+</html>
